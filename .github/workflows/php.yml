@@ -33,13 +33,22 @@ jobs:
       - name: Validate composer.json and composer.lock
         run: composer validate --strict --no-check-all
 
-      - name: Cache Composer packages
+      # Cacheia o cache de downloads do Composer, não o `vendor/`. Um `vendor/`
+      # restaurado de outro lock faz o `composer install` atualizar plugins em
+      # cima da versão antiga já carregada na memória, e foi assim que a troca
+      # do composer-attribute-collector 2 → 3 quebrou o install. O release e a
+      # imagem Docker sempre instalam do zero; aqui também.
+      - name: Locate the Composer cache
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer downloads
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: vendor
-          key: ${{ runner.os }}-php84-${{ hashFiles('**/composer.lock') }}
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: |
-            ${{ runner.os }}-php84-
+            ${{ runner.os }}-composer-
 
       # `--no-dev` reproduz o que o release faz: com dev deps o `laravel/pint`
       # (22 MB) entra no PHAR e ele triplica de tamanho. Buildar diferente do
