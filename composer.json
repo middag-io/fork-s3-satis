@@ -18,7 +18,7 @@
     "require": {
         "php": "^8.4",
         "composer/satis": "dev-main",
-        "laravel-zero/framework": "^12.1",
+        "laravel-zero/framework": "^13.1",
         "league/flysystem-aws-s3-v3": "^3.22",
         "nunomaduro/termwind": "^2.0",
         "olvlvl/composer-attribute-collector": "^2.0.1"
