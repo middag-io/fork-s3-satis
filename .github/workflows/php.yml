@@ -18,13 +18,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # PHP 8.4 é piso, não preferência: `composer/satis` dev-main exige
       # `php: ^8.4`, e é dele que vem o `composer/composer` >= 2.10 — a versão
       # que removeu a validação de charset do `github-oauth`.
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'
           coverage: none
@@ -34,7 +34,7 @@ jobs:
         run: composer validate --strict --no-check-all
 
       - name: Cache Composer packages
-        uses: actions/cache@v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: vendor
           key: ${{ runner.os }}-php84-${{ hashFiles('**/composer.lock') }}
@@ -84,7 +84,7 @@ jobs:
           ' "$PWD/builds/s3-satis.phar"
 
       - name: Upload a Build Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: binary
           path: builds/*
