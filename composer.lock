@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a0dbd65825e6b227e8e8036f7605fd65",
+    "content-hash": "5fc041f08258986ca5cebfceae032575",
     "packages": [
         {
             "name": "aws/aws-crt-php",
@@ -3926,27 +3926,27 @@
         },
         {
             "name": "olvlvl/composer-attribute-collector",
-            "version": "v2.1.2",
+            "version": "v3.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/olvlvl/composer-attribute-collector.git",
-                "reference": "3c21aee8938745629aa34dc9a5e8c6aa24d0242c"
+                "reference": "97cfeb78d2856215e3f8321f8f7a141ad533ec25"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/olvlvl/composer-attribute-collector/zipball/3c21aee8938745629aa34dc9a5e8c6aa24d0242c",
-                "reference": "3c21aee8938745629aa34dc9a5e8c6aa24d0242c",
+                "url": "https://api.github.com/repos/olvlvl/composer-attribute-collector/zipball/97cfeb78d2856215e3f8321f8f7a141ad533ec25",
+                "reference": "97cfeb78d2856215e3f8321f8f7a141ad533ec25",
                 "shasum": ""
             },
             "require": {
-                "composer-plugin-api": ">=2.3",
+                "composer-plugin-api": "^2.3",
                 "composer/class-map-generator": "^1.4",
-                "php": ">=8.0"
+                "php": ">=8.2"
             },
             "require-dev": {
-                "composer/composer": ">=2.3",
+                "composer/composer": "^2.9.8",
                 "phpstan/phpstan": "^2.1.17",
-                "phpunit/phpunit": "^9.6.23"
+                "phpunit/phpunit": "^11.5"
             },
             "type": "composer-plugin",
             "extra": {
@@ -3980,10 +3980,10 @@
             "description": "A convenient and near zero-cost way to retrieve targets of PHP 8 attributes",
             "support": {
                 "issues": "https://github.com/olvlvl/composer-attribute-collector/issues",
-                "source": "https://github.com/olvlvl/composer-attribute-collector/tree/v2.1.2"
+                "source": "https://github.com/olvlvl/composer-attribute-collector/tree/v3.0.2"
             },
-            "time": "2026-03-06T23:20:56+00:00",
-            "published-time": "2026-03-06T23:21:50+00:00"
+            "time": "2026-10-03T07:30:12+00:00",
+            "published-time": "2026-10-03T07:33:15+00:00"
         },
         {
             "name": "phpoption/phpoption",
