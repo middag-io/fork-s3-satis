@@ -24,7 +24,7 @@ jobs:
     name: Build PHAR + publish
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
 
@@ -33,7 +33,7 @@ jobs:
       # que removeu a validação de charset do `github-oauth` e destravou os
       # installation tokens do GitHub App que contêm hífen.
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.4'
           coverage: none
@@ -106,7 +106,7 @@ jobs:
           permission-contents: write
 
       - name: Publish Release (changelog only)
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3.0.4
         with:
           token: ${{ steps.app-token.outputs.token }}
           generate_release_notes: true
