@@ -5,9 +5,9 @@ name: Build PHAR Archive
 # nada. Antes os dois viviam neste arquivo e a tag caía nos dois caminhos.
 on:
   push:
-    branches: [master, develop]
+    branches: [main]
   pull_request:
-    branches: [master, develop]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
