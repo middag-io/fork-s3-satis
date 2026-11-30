@@ -7,7 +7,7 @@ name: Build Docker Images
 
 on:
   push:
-    branches: [ "master", "develop" ]
+    branches: [ "main" ]
     # Publish semver tags as releases.
     tags: [ 'v*.*.*' ]
     # Publish only when the image can change: a branch push whose every path is
@@ -25,7 +25,7 @@ on:
       - ".github/dependabot.yml"
       - "CODEOWNERS"
   pull_request:
-    branches: [ "master", "develop" ]
+    branches: [ "main" ]
   # Manual publish of the selected branch; never filtered.
   workflow_dispatch:
 
